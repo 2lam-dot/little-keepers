@@ -22,12 +22,18 @@
     <section id="menuScreen" class="menu-screen">
       <div class="menu-copy">
         <h1>둘이서<br>숲을 지켜 줘</h1>
-        <p class="lede">공격은 저절로 나가. 파도를 막을 때마다 마을이 자라고,<br>뚫리면 등불이 꺼져.</p>
+        <p class="lede">공격은 저절로 나가. 구르기와 기술로<br>아침까지 6분을 버텨 줘.</p>
         <div class="mode-switch" role="group" aria-label="인원">
           <button type="button" data-mode="online">각자 폰으로</button>
           <button type="button" data-mode="duo">한 화면에서</button>
           <button type="button" data-mode="solo">혼자서</button>
         </div>
+        <div class="mode-switch level-switch" role="group" aria-label="난이도">
+          <button type="button" data-level="easy">초급</button>
+          <button type="button" data-level="normal">중급</button>
+          <button type="button" data-level="hard">고급</button>
+        </div>
+        <p id="levelNote" class="caption level-note"></p>
         <div id="roomBox" class="room-box hidden"><span>방 번호</span><strong id="roomCode"></strong><button id="shareRoom" class="line-button" type="button">초대 링크 보내기</button></div>
         <button id="startButton" class="primary-button" type="button">숲으로 출발</button>
         <div id="joinRow" class="join-row"><input id="joinCode" type="text" inputmode="numeric" maxlength="4" placeholder="방 번호" aria-label="방 번호" autocomplete="off"><button id="joinButton" class="line-button" type="button">들어가기</button></div>
@@ -41,7 +47,7 @@
             <div class="slot-text">
               <input id="name0" type="text" maxlength="8" placeholder="첫째 이름" aria-label="첫째 이름" autocomplete="off">
               <strong class="slot-name"></strong><p class="slot-trait"></p>
-              <span class="keys solo-hide">WASD</span><span class="keys solo-only">WASD 또는 화살표</span>
+              <span class="keys solo-hide">WASD, 기술 Space Q E R</span><span class="keys solo-only">WASD 또는 화살표, 기술 Space Q E R</span>
             </div>
           </div>
           <div class="slot p1" id="slot1">
@@ -49,21 +55,21 @@
             <div class="slot-text">
               <input id="name1" type="text" maxlength="8" placeholder="둘째 이름" aria-label="둘째 이름" autocomplete="off">
               <strong class="slot-name"></strong><p class="slot-trait"></p>
-              <span class="keys">화살표</span>
+              <span class="keys">화살표, 기술 Enter , . /</span>
             </div>
           </div>
         </div>
         <div id="roster" class="roster"></div>
         <p id="jointNote" class="joint-note"></p>
         <p id="record" class="caption"></p>
-        <p class="caption touch-only"><span class="online-only">화면 아무 데나 엄지를 대고 밀면 움직여. 오른쪽 아래 버튼은 강아지 기술이야.</span><span class="online-hide">휴대폰은 가로로 눕혀서 왼쪽 절반은 첫째, 오른쪽 절반은 둘째가 움직여.</span></p>
+        <p class="caption touch-only"><span class="online-only">화면 아무 데나 엄지를 대고 밀면 움직여. 오른쪽 아래 버튼 4개는 구르기와 기술이야. 맞기 직전에 구르면 반격할 수 있어.</span><span class="online-hide">휴대폰은 가로로 눕혀서 왼쪽 절반은 첫째, 오른쪽 절반은 둘째가 움직여.</span></p>
       </div>
     </section>
 
     <section id="hud" class="hud hidden">
       <div class="p-panel p0" id="p0Panel"><canvas id="p0Face" width="56" height="52"></canvas><div><div class="p-line"><strong id="p0Name"></strong><span id="p0Hp"></span></div><div class="bar"><i id="p0Fill"></i></div></div></div>
       <div class="hud-mid">
-        <div class="time-line"><span id="waveText">파도 1</span><strong id="timerText">00:00</strong></div>
+        <div class="time-line"><span>남은 시간</span><strong id="timerText">6:00</strong></div>
         <div class="bar xp"><i id="xpFill"></i></div>
         <div class="mid-line"><span id="levelText">레벨 1</span><span id="killText"></span></div>
         <div id="jointBox" class="joint-box"><span id="jointText">합동기</span><div class="bar"><i id="jointFill"></i></div></div>
@@ -75,7 +81,7 @@
       </div>
     </section>
 
-    <div class="skills"><button id="skill0" class="skill p0 hidden" type="button"><b></b><span></span></button><button id="skill1" class="skill p1 hidden" type="button"><b></b><span></span></button></div>
+    <div class="skills"><div id="pad0" class="pad p0 hidden"></div><div id="pad1" class="pad p1 hidden"></div></div>
 
     <div id="toast" class="toast hidden" role="status"></div>
 

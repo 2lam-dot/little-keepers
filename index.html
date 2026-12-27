@@ -4,30 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#17302c">
-  <meta name="description" content="각자 휴대폰으로 만나 둘이 함께 숲을 지키는 3D 협동 게임">
-  <title>작은 파수꾼 · 둘이서 숲 지키기</title>
+  <meta name="description" content="각자 휴대폰으로 만나 함께 즐기는 3D 협동 디펜스 게임">
+  <title>작은 파수꾼 · 2인 협동 디펜스</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="game-shell">
     <canvas id="arena" aria-label="게임 경기장"></canvas>
     <canvas id="overlay" aria-hidden="true"></canvas>
-    <p class="need3d">3D 화면을 못 열었어. 인터넷을 확인하고 새로고침하거나, 크롬이나 사파리로 열어 줘.</p>
+    <p class="need3d">3D 화면 실행 실패. 인터넷 확인 후 새로고침하거나 크롬, 사파리로 실행 필요</p>
 
     <header class="topbar" id="topbar">
       <span class="brand">작은 파수꾼</span>
-      <button id="soundButton" class="quiet-button" type="button">소리 켬</button>
+      <button id="soundButton" class="quiet-button" type="button">소리 ON</button>
     </header>
 
     <section id="menuScreen" class="menu-screen">
       <div class="menu-copy">
-        <h1>둘이서<br>숲을 지켜 줘</h1>
-        <p class="lede">공격은 저절로 나가. 구르기와 기술로<br>아침까지 6분을 버텨 줘.</p>
+        <h1>2인 협동<br>등불 디펜스</h1>
+        <p class="lede">자동 공격 · 구르기와 스킬 사용<br>목표: 6분 생존</p>
         <div class="mode-switch" role="group" aria-label="인원">
-          <button type="button" data-mode="online">각자 폰으로</button>
-          <button type="button" data-mode="duo">한 화면에서</button>
-          <button type="button" data-mode="solo">혼자서</button>
+          <button type="button" data-mode="online">온라인 2인</button>
+          <button type="button" data-mode="duo">한 화면 2인</button>
+          <button type="button" data-mode="solo">1인</button>
         </div>
+        <div class="mode-switch map-switch" role="group" aria-label="맵">
+          <button type="button" data-map="hangang">한강공원</button>
+          <button type="button" data-map="jeju">제주도</button>
+          <button type="button" data-map="palace">경복궁</button>
+          <button type="button" data-map="busan">해운대</button>
+          <button type="button" data-map="myeong">명동</button>
+          <button type="button" data-map="snow">평창</button>
+          <button type="button" data-map="forest">달빛 숲</button>
+        </div>
+        <p id="mapNote" class="caption level-note"></p>
         <div class="mode-switch level-switch" role="group" aria-label="난이도">
           <button type="button" data-level="easy">초급</button>
           <button type="button" data-level="normal">중급</button>
@@ -35,8 +45,8 @@
         </div>
         <p id="levelNote" class="caption level-note"></p>
         <div id="roomBox" class="room-box hidden"><span>방 번호</span><strong id="roomCode"></strong><button id="shareRoom" class="line-button" type="button">초대 링크 보내기</button></div>
-        <button id="startButton" class="primary-button" type="button">숲으로 출발</button>
-        <div id="joinRow" class="join-row"><input id="joinCode" type="text" inputmode="numeric" maxlength="4" placeholder="방 번호" aria-label="방 번호" autocomplete="off"><button id="joinButton" class="line-button" type="button">들어가기</button></div>
+        <button id="startButton" class="primary-button" type="button">게임 시작</button>
+        <div id="joinRow" class="join-row"><input id="joinCode" type="text" inputmode="numeric" maxlength="4" placeholder="방 번호" aria-label="방 번호" autocomplete="off"><button id="joinButton" class="line-button" type="button">입장</button></div>
         <p id="roomNote" class="caption" role="status"></p>
         <button id="leaveRoom" class="text-button hidden" type="button">방 나가기</button>
       </div>
@@ -45,24 +55,24 @@
           <div class="slot p0" id="slot0">
             <canvas width="200" height="170"></canvas>
             <div class="slot-text">
-              <input id="name0" type="text" maxlength="8" placeholder="첫째 이름" aria-label="첫째 이름" autocomplete="off">
+              <input id="name0" type="text" maxlength="8" placeholder="1P 이름" aria-label="1P 이름" autocomplete="off">
               <strong class="slot-name"></strong><p class="slot-trait"></p>
-              <span class="keys solo-hide">WASD, 기술 Space Q E R</span><span class="keys solo-only">WASD 또는 화살표, 기술 Space Q E R</span>
+              <span class="keys solo-hide">WASD, 스킬 Space Q E R</span><span class="keys solo-only">WASD 또는 화살표, 스킬 Space Q E R</span>
             </div>
           </div>
           <div class="slot p1" id="slot1">
             <canvas width="200" height="170"></canvas>
             <div class="slot-text">
-              <input id="name1" type="text" maxlength="8" placeholder="둘째 이름" aria-label="둘째 이름" autocomplete="off">
+              <input id="name1" type="text" maxlength="8" placeholder="2P 이름" aria-label="2P 이름" autocomplete="off">
               <strong class="slot-name"></strong><p class="slot-trait"></p>
-              <span class="keys">화살표, 기술 Enter , . /</span>
+              <span class="keys">화살표, 스킬 Enter , . /</span>
             </div>
           </div>
         </div>
         <div id="roster" class="roster"></div>
         <p id="jointNote" class="joint-note"></p>
         <p id="record" class="caption"></p>
-        <p class="caption touch-only"><span class="online-only">화면 아무 데나 엄지를 대고 밀면 움직여. 오른쪽 아래 버튼 4개는 구르기와 기술이야. 맞기 직전에 구르면 반격할 수 있어.</span><span class="online-hide">휴대폰은 가로로 눕혀서 왼쪽 절반은 첫째, 오른쪽 절반은 둘째가 움직여.</span></p>
+        <p class="caption touch-only"><span class="online-only">이동: 화면 드래그 / 구르기, 스킬: 오른쪽 아래 버튼 / 피격 직전 구르기 시 반격 발동</span><span class="online-hide">가로 화면 권장 / 왼쪽 절반 1P 이동, 오른쪽 절반 2P 이동</span></p>
       </div>
     </section>
 
@@ -73,11 +83,12 @@
         <div class="bar xp"><i id="xpFill"></i></div>
         <div class="mid-line"><span id="levelText">레벨 1</span><span id="killText"></span></div>
         <div id="jointBox" class="joint-box"><span id="jointText">합동기</span><div class="bar"><i id="jointFill"></i></div></div>
+        <div id="questBox" class="quest-box hidden"></div>
         <div id="bossHud" class="boss-hud hidden"><span id="bossName"></span><div class="bar"><i id="bossFill"></i></div></div>
       </div>
       <div class="hud-end">
         <div class="p-panel p1" id="p1Panel"><canvas id="p1Face" width="56" height="52"></canvas><div><div class="p-line"><strong id="p1Name"></strong><span id="p1Hp"></span></div><div class="bar"><i id="p1Fill"></i></div></div></div>
-        <button id="pauseButton" class="quiet-button" type="button">멈춤</button>
+        <button id="pauseButton" class="quiet-button" type="button">일시정지</button>
       </div>
     </section>
 
@@ -87,7 +98,7 @@
 
     <section id="levelScreen" class="overlay hidden" aria-modal="true" role="dialog" aria-labelledby="levelTitle">
       <div class="sheet level-sheet">
-        <div class="level-head"><h2 id="levelTitle">무엇을 받을까?</h2><span id="levelBadge">레벨 2</span></div>
+        <div class="level-head"><h2 id="levelTitle">카드 선택</h2><span id="levelBadge">레벨 2</span></div>
         <p id="levelHelp" class="sub"></p>
         <div id="upgradeChoices" class="cards"></div>
         <p id="levelKeys" class="caption key-help"></p>
@@ -95,22 +106,22 @@
     </section>
 
     <section id="pauseScreen" class="overlay hidden" aria-modal="true" role="dialog" aria-labelledby="pauseTitle">
-      <div class="sheet small-sheet"><h2 id="pauseTitle">잠깐 쉬는 중</h2><p class="sub">ESC를 눌러도 이어서 할 수 있어.</p><button id="resumeButton" class="primary-button" type="button">이어서 하기</button><button id="quitButton" class="text-button" type="button">그만하고 처음으로</button></div>
+      <div class="sheet small-sheet"><h2 id="pauseTitle">일시정지</h2><p class="sub">ESC: 계속하기</p><button id="resumeButton" class="primary-button" type="button">계속하기</button><button id="quitButton" class="text-button" type="button">메인 화면으로</button></div>
     </section>
 
     <section id="linkScreen" class="overlay hidden" aria-modal="true" role="dialog" aria-labelledby="linkTitle">
-      <div class="sheet small-sheet"><h2 id="linkTitle">짝을 기다리는 중</h2><p class="sub">연결이 잠깐 끊겼어. 둘 다 화면을 켜 두면 저절로 다시 이어져.</p><button id="linkQuit" class="text-button" type="button">그만하고 처음으로</button></div>
+      <div class="sheet small-sheet"><h2 id="linkTitle">파트너 재접속 대기 중</h2><p class="sub">연결 끊김 · 자동 재접속 중 (두 기기 모두 화면 유지 필요)</p><button id="linkQuit" class="text-button" type="button">메인 화면으로</button></div>
     </section>
 
     <section id="endScreen" class="overlay hidden" aria-modal="true" role="dialog" aria-labelledby="endHead">
       <div class="end-layout">
-        <canvas id="resultCard" width="1080" height="1920" role="img" aria-label="이번 판 결과 카드"></canvas>
+        <canvas id="resultCard" width="1080" height="1920" role="img" aria-label="게임 결과 카드"></canvas>
         <div class="end-side">
           <h2 id="endHead"></h2><p id="endCopy" class="sub"></p>
-          <button id="againButton" class="primary-button" type="button">한 판 더</button>
+          <button id="againButton" class="primary-button" type="button">다시 하기</button>
           <button id="saveCard" class="line-button" type="button">결과 카드 저장</button>
-          <button id="homeButton" class="text-button" type="button">동료 다시 고르기</button>
-          <div id="endLogBox" class="log"><strong>지난 기록</strong><ul id="endLog"></ul></div>
+          <button id="homeButton" class="text-button" type="button">캐릭터 변경</button>
+          <div id="endLogBox" class="log"><strong>최근 기록</strong><ul id="endLog"></ul></div>
         </div>
       </div>
     </section>

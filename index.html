@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#17302c">
-  <meta name="description" content="각자 휴대폰으로 만나 함께 즐기는 3D 협동 디펜스 게임">
-  <title>작은 파수꾼 · 2인 협동 디펜스</title>
+  <meta name="description" content="각자 휴대폰으로 만나 함께 즐기는 3D 협동 모험 게임">
+  <title>작은 파수꾼 · 2인 협동 모험</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,22 +21,18 @@
 
     <section id="menuScreen" class="menu-screen">
       <div class="menu-copy">
-        <h1>2인 협동<br>등불 디펜스</h1>
-        <p class="lede">자동 공격 · 구르기와 스킬 사용<br>목표: 6분 생존</p>
+        <h1>2인 협동<br>등불 원정</h1>
+        <p class="lede">길 탐색 · 퀘스트 완료 · 포털 이동<br>목표: 7개 지역 돌파</p>
         <div class="mode-switch" role="group" aria-label="인원">
           <button type="button" data-mode="online">온라인 2인</button>
           <button type="button" data-mode="duo">한 화면 2인</button>
           <button type="button" data-mode="solo">1인</button>
         </div>
-        <div class="mode-switch map-switch" role="group" aria-label="맵">
-          <button type="button" data-map="hangang">한강공원</button>
-          <button type="button" data-map="jeju">제주도</button>
-          <button type="button" data-map="palace">경복궁</button>
-          <button type="button" data-map="busan">해운대</button>
-          <button type="button" data-map="myeong">명동</button>
-          <button type="button" data-map="snow">평창</button>
-          <button type="button" data-map="forest">달빛 숲</button>
+        <div id="tripRow" class="mode-switch hidden" role="group" aria-label="시작 지점">
+          <button type="button" data-trip="new">처음부터</button>
+          <button type="button" data-trip="go">이어하기</button>
         </div>
+        <div id="tripLine" class="trip-line" aria-label="원정 경로"></div>
         <p id="mapNote" class="caption level-note"></p>
         <div class="mode-switch level-switch" role="group" aria-label="난이도">
           <button type="button" data-level="easy">초급</button>
@@ -79,7 +75,7 @@
     <section id="hud" class="hud hidden">
       <div class="p-panel p0" id="p0Panel"><canvas id="p0Face" width="56" height="52"></canvas><div><div class="p-line"><strong id="p0Name"></strong><span id="p0Hp"></span></div><div class="bar"><i id="p0Fill"></i></div></div></div>
       <div class="hud-mid">
-        <div class="time-line"><span>남은 시간</span><strong id="timerText">6:00</strong></div>
+        <div class="time-line"><strong id="timerText"></strong></div>
         <div class="bar xp"><i id="xpFill"></i></div>
         <div class="mid-line"><span id="levelText">레벨 1</span><span id="killText"></span></div>
         <div id="jointBox" class="joint-box"><span id="jointText">합동기</span><div class="bar"><i id="jointFill"></i></div></div>

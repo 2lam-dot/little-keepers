@@ -3,9 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#17302c">
+  <meta name="theme-color" content="#141129">
   <meta name="description" content="각자 휴대폰으로 만나 함께 즐기는 3D 협동 모험 게임">
-  <title>작은 파수꾼 · 2인 협동 모험</title>
+  <title>작은 파수꾼 · 2인 공동 원정</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-uR1wgObmx89ZQ4VVXHdzjbDJZ1PvBK01K+E3GebmaBKdZ87qRJvBWPoPbzWeEd5T" crossorigin="anonymous" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-serif-kr@6.0.2/wght.css" integrity="sha384-fjfGCjVhigUmFCGIA8La5z6Q93YoFWcuii2OGy5ExwuEh2Fi3a1aVKyOO9RLJNyT" crossorigin="anonymous" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,40 +19,17 @@
 
     <header class="topbar" id="topbar">
       <span class="brand">작은 파수꾼</span>
-      <button id="soundButton" class="quiet-button" type="button">소리 ON</button>
+      <button id="soundButton" class="quiet-button" type="button" aria-label="소리 켜짐"></button>
     </header>
 
     <section id="menuScreen" class="menu-screen">
-      <div class="menu-copy">
-        <h1>2인 협동<br>등불 원정</h1>
-        <p class="lede">길 탐색 · 퀘스트 완료 · 포털 이동<br>목표: 7개 지역 돌파</p>
-        <div class="mode-switch" role="group" aria-label="인원">
-          <button type="button" data-mode="online">온라인 2인</button>
-          <button type="button" data-mode="duo">한 화면 2인</button>
-          <button type="button" data-mode="solo">1인</button>
-        </div>
-        <div id="tripRow" class="mode-switch hidden" role="group" aria-label="시작 지점">
-          <button type="button" data-trip="new">처음부터</button>
-          <button type="button" data-trip="go">이어하기</button>
-        </div>
-        <div id="tripLine" class="trip-line" aria-label="원정 경로"></div>
-        <p id="mapNote" class="caption level-note"></p>
-        <div class="mode-switch level-switch" role="group" aria-label="난이도">
-          <button type="button" data-level="easy">초급</button>
-          <button type="button" data-level="normal">중급</button>
-          <button type="button" data-level="hard">고급</button>
-        </div>
-        <p id="levelNote" class="caption level-note"></p>
-        <div id="roomBox" class="room-box hidden"><span>방 번호</span><strong id="roomCode"></strong><button id="shareRoom" class="line-button" type="button">초대 링크 보내기</button></div>
-        <button id="startButton" class="primary-button" type="button">게임 시작</button>
-        <div id="joinRow" class="join-row"><input id="joinCode" type="text" inputmode="numeric" maxlength="4" placeholder="방 번호" aria-label="방 번호" autocomplete="off"><button id="joinButton" class="line-button" type="button">입장</button></div>
-        <p id="roomNote" class="caption" role="status"></p>
-        <button id="leaveRoom" class="text-button hidden" type="button">방 나가기</button>
-      </div>
-      <div class="picker">
-        <div class="slots">
+      <div class="home">
+        <div class="route"><div id="tripLine" class="trip-line" aria-label="원정 경로"></div></div>
+        <div class="title"><h1>2인 공동 원정</h1><p class="lede">탐험 · 퀘스트 수행 · 포털 이동</p><p class="goal">목표: 7개 지역 돌파</p></div>
+        <div class="dogs">
+          <div class="slots">
           <div class="slot p0" id="slot0">
-            <canvas width="200" height="170"></canvas>
+            <canvas width="520" height="470"></canvas>
             <div class="slot-text">
               <input id="name0" type="text" maxlength="8" placeholder="1P 이름" aria-label="1P 이름" autocomplete="off">
               <strong class="slot-name"></strong><p class="slot-trait"></p>
@@ -57,7 +37,7 @@
             </div>
           </div>
           <div class="slot p1" id="slot1">
-            <canvas width="200" height="170"></canvas>
+            <canvas width="520" height="470"></canvas>
             <div class="slot-text">
               <input id="name1" type="text" maxlength="8" placeholder="2P 이름" aria-label="2P 이름" autocomplete="off">
               <strong class="slot-name"></strong><p class="slot-trait"></p>
@@ -65,10 +45,33 @@
             </div>
           </div>
         </div>
-        <div id="roster" class="roster"></div>
-        <p id="jointNote" class="joint-note"></p>
-        <p id="record" class="caption"></p>
-        <p class="caption touch-only"><span class="online-only">이동: 화면 드래그 / 구르기, 스킬: 오른쪽 아래 버튼 / 피격 직전 구르기 시 반격 발동</span><span class="online-hide">가로 화면 권장 / 왼쪽 절반 1P 이동, 오른쪽 절반 2P 이동</span></p>
+          <div id="roster" class="roster"></div>
+          <p id="jointNote" class="joint-note"></p>
+        </div>
+        <div class="dock">
+          <div id="tripRow" class="mode-switch hidden" role="group" aria-label="시작 지점">
+          <button type="button" data-trip="new">처음부터</button>
+          <button type="button" data-trip="go">이어하기</button>
+        </div>
+          <p id="mapNote" class="caption"></p>
+          <div class="opts">
+          <div class="mode-switch" role="group" aria-label="인원">
+          <button type="button" data-mode="online">온라인 2인</button>
+          <button type="button" data-mode="duo">한 화면 2인</button>
+          <button type="button" data-mode="solo">1인</button>
+        </div>
+          <div class="mode-switch level-switch" role="group" aria-label="난이도">
+          <button type="button" data-level="easy">초급</button>
+          <button type="button" data-level="normal">중급</button>
+          <button type="button" data-level="hard">고급</button>
+        </div>
+          </div>
+          <p id="levelNote" class="caption"></p>
+          <div id="roomBox" class="room-box hidden"><span>방 번호</span><strong id="roomCode"></strong><button id="shareRoom" class="line-button" type="button">초대 링크 보내기</button></div>
+          <div class="go"><button id="startButton" class="primary-button" type="button">게임 시작</button><div id="joinRow" class="join-row"><input id="joinCode" type="text" inputmode="numeric" maxlength="4" placeholder="방 번호" aria-label="방 번호" autocomplete="off"><button id="joinButton" class="line-button" type="button">입장</button></div></div>
+          <button id="leaveRoom" class="text-button hidden" type="button">방 나가기</button>
+          <p id="roomNote" class="caption last" role="status"></p>
+        </div>
       </div>
     </section>
 
@@ -84,7 +87,7 @@
       </div>
       <div class="hud-end">
         <div class="p-panel p1" id="p1Panel"><canvas id="p1Face" width="56" height="52"></canvas><div><div class="p-line"><strong id="p1Name"></strong><span id="p1Hp"></span></div><div class="bar"><i id="p1Fill"></i></div></div></div>
-        <button id="pauseButton" class="quiet-button" type="button">일시정지</button>
+        <button id="pauseButton" class="quiet-button" type="button" aria-label="일시정지"></button>
       </div>
     </section>
 
@@ -102,7 +105,7 @@
     </section>
 
     <section id="pauseScreen" class="overlay hidden" aria-modal="true" role="dialog" aria-labelledby="pauseTitle">
-      <div class="sheet small-sheet"><h2 id="pauseTitle">일시정지</h2><p class="sub">ESC: 계속하기</p><button id="resumeButton" class="primary-button" type="button">계속하기</button><button id="quitButton" class="text-button" type="button">메인 화면으로</button></div>
+      <div class="sheet small-sheet"><h2 id="pauseTitle">일시정지</h2><p class="sub">ESC: 계속하기</p><button id="resumeButton" class="primary-button" type="button">계속하기</button><button id="quitButton" class="text-button" type="button">메인 화면으로</button><p class="help"><span class="online-only">이동: 화면 드래그<br>구르기, 스킬: 오른쪽 아래 버튼<br>피격 직전 구르기 시 반격 발동</span><span class="online-hide">가로 화면 권장<br>왼쪽 절반 1P 이동, 오른쪽 절반 2P 이동</span></p><p id="record" class="caption"></p></div>
     </section>
 
     <section id="linkScreen" class="overlay hidden" aria-modal="true" role="dialog" aria-labelledby="linkTitle">

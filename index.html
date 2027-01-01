@@ -2,131 +2,18 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#141129">
-  <meta name="description" content="각자 휴대폰으로 만나 함께 즐기는 3D 협동 모험 게임">
-  <title>작은 파수꾼 · 2인 공동 원정</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-uR1wgObmx89ZQ4VVXHdzjbDJZ1PvBK01K+E3GebmaBKdZ87qRJvBWPoPbzWeEd5T" crossorigin="anonymous" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-serif-kr@6.0.2/wght.css" integrity="sha384-fjfGCjVhigUmFCGIA8La5z6Q93YoFWcuii2OGy5ExwuEh2Fi3a1aVKyOO9RLJNyT" crossorigin="anonymous" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2공원 · 새 주소로 이동</title>
+  <style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;text-align:center;background:#141129;color:#fff3dc;font:17px/1.6 system-ui,sans-serif}a{color:#ffbd59;font-weight:700}</style>
 </head>
 <body>
-  <main class="game-shell">
-    <canvas id="arena" aria-label="게임 경기장"></canvas>
-    <canvas id="overlay" aria-hidden="true"></canvas>
-    <p class="need3d">3D 화면 실행 실패. 인터넷 확인 후 새로고침하거나 크롬, 사파리로 실행 필요</p>
-
-    <header class="topbar" id="topbar">
-      <span class="brand">작은 파수꾼</span>
-      <button id="soundButton" class="quiet-button" type="button" aria-label="소리 켜짐"></button>
-    </header>
-
-    <section id="menuScreen" class="menu-screen">
-      <div class="home">
-        <div class="route"><div id="tripLine" class="trip-line" aria-label="원정 경로"></div></div>
-        <div class="title"><h1>2인 공동 원정</h1><p class="lede">탐험 · 퀘스트 수행 · 포털 이동</p><p class="goal">목표: 7개 지역 돌파</p></div>
-        <div class="dogs">
-          <div class="slots">
-          <div class="slot p0" id="slot0">
-            <canvas width="520" height="470"></canvas>
-            <div class="slot-text">
-              <input id="name0" type="text" maxlength="8" placeholder="1P 이름" aria-label="1P 이름" autocomplete="off">
-              <strong class="slot-name"></strong><p class="slot-trait"></p>
-              <span class="keys solo-hide">WASD, 스킬 Space Q E R</span><span class="keys solo-only">WASD 또는 화살표, 스킬 Space Q E R</span>
-            </div>
-          </div>
-          <div class="slot p1" id="slot1">
-            <canvas width="520" height="470"></canvas>
-            <div class="slot-text">
-              <input id="name1" type="text" maxlength="8" placeholder="2P 이름" aria-label="2P 이름" autocomplete="off">
-              <strong class="slot-name"></strong><p class="slot-trait"></p>
-              <span class="keys">화살표, 스킬 Enter , . /</span>
-            </div>
-          </div>
-        </div>
-          <div id="roster" class="roster"></div>
-          <p id="jointNote" class="joint-note"></p>
-        </div>
-        <div class="dock">
-          <div id="tripRow" class="mode-switch hidden" role="group" aria-label="시작 지점">
-          <button type="button" data-trip="new">처음부터</button>
-          <button type="button" data-trip="go">이어하기</button>
-        </div>
-          <p id="mapNote" class="caption"></p>
-          <div class="opts">
-          <div class="mode-switch" role="group" aria-label="인원">
-          <button type="button" data-mode="online">온라인 2인</button>
-          <button type="button" data-mode="duo">한 화면 2인</button>
-          <button type="button" data-mode="solo">1인</button>
-        </div>
-          <div class="mode-switch level-switch" role="group" aria-label="난이도">
-          <button type="button" data-level="easy">초급</button>
-          <button type="button" data-level="normal">중급</button>
-          <button type="button" data-level="hard">고급</button>
-        </div>
-          </div>
-          <p id="levelNote" class="caption"></p>
-          <div id="roomBox" class="room-box hidden"><span>방 번호</span><strong id="roomCode"></strong><button id="shareRoom" class="line-button" type="button">초대 링크 보내기</button></div>
-          <div class="go"><button id="startButton" class="primary-button" type="button">게임 시작</button><div id="joinRow" class="join-row"><input id="joinCode" type="text" inputmode="numeric" maxlength="4" placeholder="방 번호" aria-label="방 번호" autocomplete="off"><button id="joinButton" class="line-button" type="button">입장</button></div></div>
-          <button id="leaveRoom" class="text-button hidden" type="button">방 나가기</button>
-          <p id="roomNote" class="caption last" role="status"></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="hud" class="hud hidden">
-      <div class="p-panel p0" id="p0Panel"><canvas id="p0Face" width="56" height="52"></canvas><div><div class="p-line"><strong id="p0Name"></strong><span id="p0Hp"></span></div><div class="bar"><i id="p0Fill"></i></div></div></div>
-      <div class="hud-mid">
-        <div class="time-line"><strong id="timerText"></strong></div>
-        <div class="bar xp"><i id="xpFill"></i></div>
-        <div class="mid-line"><span id="levelText">레벨 1</span><span id="killText"></span></div>
-        <div id="jointBox" class="joint-box"><span id="jointText">합동기</span><div class="bar"><i id="jointFill"></i></div></div>
-        <div id="questBox" class="quest-box hidden"></div>
-        <div id="bossHud" class="boss-hud hidden"><span id="bossName"></span><div class="bar"><i id="bossFill"></i></div></div>
-      </div>
-      <div class="hud-end">
-        <div class="p-panel p1" id="p1Panel"><canvas id="p1Face" width="56" height="52"></canvas><div><div class="p-line"><strong id="p1Name"></strong><span id="p1Hp"></span></div><div class="bar"><i id="p1Fill"></i></div></div></div>
-        <button id="pauseButton" class="quiet-button" type="button" aria-label="일시정지"></button>
-      </div>
-    </section>
-
-    <div class="skills"><div id="pad0" class="pad p0 hidden"></div><div id="pad1" class="pad p1 hidden"></div></div>
-
-    <div id="toast" class="toast hidden" role="status"></div>
-
-    <section id="levelScreen" class="overlay hidden" aria-modal="true" role="dialog" aria-labelledby="levelTitle">
-      <div class="sheet level-sheet">
-        <div class="level-head"><h2 id="levelTitle">카드 선택</h2><span id="levelBadge">레벨 2</span></div>
-        <p id="levelHelp" class="sub"></p>
-        <div id="upgradeChoices" class="cards"></div>
-        <p id="levelKeys" class="caption key-help"></p>
-      </div>
-    </section>
-
-    <section id="pauseScreen" class="overlay hidden" aria-modal="true" role="dialog" aria-labelledby="pauseTitle">
-      <div class="sheet small-sheet"><h2 id="pauseTitle">일시정지</h2><p class="sub">ESC: 계속하기</p><button id="resumeButton" class="primary-button" type="button">계속하기</button><button id="quitButton" class="text-button" type="button">메인 화면으로</button><p class="help"><span class="online-only">이동: 화면 드래그<br>구르기, 스킬: 오른쪽 아래 버튼<br>피격 직전 구르기 시 반격 발동</span><span class="online-hide">가로 화면 권장<br>왼쪽 절반 1P 이동, 오른쪽 절반 2P 이동</span></p><p id="record" class="caption"></p></div>
-    </section>
-
-    <section id="linkScreen" class="overlay hidden" aria-modal="true" role="dialog" aria-labelledby="linkTitle">
-      <div class="sheet small-sheet"><h2 id="linkTitle">파트너 재접속 대기 중</h2><p class="sub">연결 끊김 · 자동 재접속 중 (두 기기 모두 화면 유지 필요)</p><button id="linkQuit" class="text-button" type="button">메인 화면으로</button></div>
-    </section>
-
-    <section id="endScreen" class="overlay hidden" aria-modal="true" role="dialog" aria-labelledby="endHead">
-      <div class="end-layout">
-        <canvas id="resultCard" width="1080" height="1920" role="img" aria-label="게임 결과 카드"></canvas>
-        <div class="end-side">
-          <h2 id="endHead"></h2><p id="endCopy" class="sub"></p>
-          <button id="againButton" class="primary-button" type="button">다시 하기</button>
-          <button id="saveCard" class="line-button" type="button">결과 카드 저장</button>
-          <button id="homeButton" class="text-button" type="button">캐릭터 변경</button>
-          <div id="endLogBox" class="log"><strong>최근 기록</strong><ul id="endLog"></ul></div>
-        </div>
-      </div>
-    </section>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR" crossorigin="anonymous"></script>
-  <script src="game.js"></script>
+  <p>2공원 새 주소로 이동 중</p><a id="go" href="https://2gongwon.github.io/">바로 이동</a>
+  <script>
+    (() => {
+      let saved = ''; try { saved = localStorage.getItem('little-keepers-duo-v1') || ''; } catch (_) { /* 기록 없이 이동 */ }
+      const url = 'https://2gongwon.github.io/' + location.search + (saved ? '#s=' + encodeURIComponent(saved) : '');
+      document.getElementById('go').href = url; location.replace(url);
+    })();
+  </script>
 </body>
 </html>
